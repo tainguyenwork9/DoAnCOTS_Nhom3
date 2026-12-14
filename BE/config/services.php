@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Nhận tiền cọc qua chuyển khoản ngân hàng, SePay gọi webhook khi có tiền vào.
+    'sepay' => [
+        'api_key' => env('SEPAY_API_KEY'),
+        'bank' => env('SEPAY_BANK'),
+        'account' => env('SEPAY_ACCOUNT'),
+        'holder' => env('SEPAY_ACCOUNT_NAME'),
+    ],
+
 ];

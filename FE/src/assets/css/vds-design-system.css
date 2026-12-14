@@ -1,0 +1,534 @@
+/*
+ * VDS — hệ thống giao diện chung cho khách thuê, chủ xe và điều phối viên.
+ * Một dải xám trung tính hơi lạnh, một màu nhấn cobalt (màu nước / chấm vị trí trên bản đồ).
+ * Giao diện tham khảo quy trình unslop của Damir Sokolovsky (@heydamir), CC BY 4.0.
+ */
+:root,
+.vds-theme-light {
+  --vds-bg: #F5F6F8;
+  --vds-surface: #FFFFFF;
+  --vds-surface-raised: #EEF0F3;
+  --vds-primary: #1A5FD0;
+  --vds-primary-hover: #164FB0;
+  --vds-primary-soft: #EAF1FD;
+  --vds-primary-ink: #FFFFFF;
+  --vds-text: #14171C;
+  --vds-text-secondary: #4B5462;
+  --vds-text-muted: #6B7380;
+  --vds-border: rgba(20, 23, 28, 0.1);
+  --vds-border-strong: rgba(20, 23, 28, 0.16);
+  --vds-success: #157F3C;
+  --vds-success-soft: #E9F6EE;
+  --vds-warning: #B45309;
+  --vds-warning-soft: #FDF3E6;
+  --vds-danger: #C8322B;
+  --vds-danger-soft: #FCECEA;
+  --vds-info: #1A5FD0;
+  --vds-info-soft: #EAF1FD;
+  --vds-muted: #6B7380;
+  --vds-muted-soft: #F0F1F4;
+  --vds-map-bg: #E9EEF5;
+  --vds-shadow-sm: 0 1px 2px rgba(20, 23, 28, 0.05);
+  --vds-shadow-md: 0 8px 24px rgba(20, 23, 28, 0.07);
+  --vds-radius-sm: 6px;
+  --vds-radius-md: 8px;
+  --vds-radius-lg: 12px;
+  --vds-radius-xl: 16px;
+  --vds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vds-header-height: 64px;
+  --vds-font: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vds-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+
+/* Điều phối: ca trực tối, cùng màu nhấn cobalt (sắc sáng hơn để đủ tương phản trên nền tối) */
+.vds-theme-ops {
+  --vds-bg: #0D0F13;
+  --vds-surface: #14171C;
+  --vds-surface-raised: #1C2027;
+  --vds-primary: #82AAFF;
+  --vds-primary-hover: #9CBBFF;
+  --vds-primary-soft: rgba(130, 170, 255, 0.14);
+  --vds-primary-ink: #0B0D12;
+  --vds-text: #ECEEF2;
+  --vds-text-secondary: #A3A9B5;
+  --vds-text-muted: #7D8492;
+  --vds-border: rgba(236, 238, 242, 0.09);
+  --vds-border-strong: rgba(236, 238, 242, 0.16);
+  --vds-success: #4CC38A;
+  --vds-success-soft: rgba(76, 195, 138, 0.13);
+  --vds-warning: #E0A043;
+  --vds-warning-soft: rgba(224, 160, 67, 0.14);
+  --vds-danger: #E5484D;
+  --vds-danger-soft: rgba(229, 72, 77, 0.15);
+  --vds-info: #82AAFF;
+  --vds-info-soft: rgba(130, 170, 255, 0.14);
+  --vds-muted: #7D8492;
+  --vds-muted-soft: rgba(163, 169, 181, 0.12);
+  --vds-map-bg: #15191D;
+  --vds-shadow-sm: none;
+  --vds-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color: var(--vds-text);
+  color-scheme: dark;
+}
+
+.vds-theme-ops h1,
+.vds-theme-ops h2,
+.vds-theme-ops h3,
+.vds-theme-ops h4,
+.vds-theme-ops h5,
+.vds-theme-ops h6,
+.vds-theme-ops strong,
+.vds-theme-ops th {
+  color: var(--vds-text);
+}
+
+.vds-theme-ops .vds-input::placeholder,
+.vds-theme-ops input::placeholder,
+.vds-theme-ops textarea::placeholder {
+  color: var(--vds-text-secondary) !important;
+  opacity: 0.9 !important;
+}
+
+.vds-theme-ops input,
+.vds-theme-ops select,
+.vds-theme-ops textarea {
+  color: var(--vds-text);
+}
+
+.vds-theme-ops .leaflet-control-attribution {
+  background: rgba(20, 23, 28, 0.86) !important;
+  color: var(--vds-text-muted) !important;
+  border-top-left-radius: 6px;
+}
+
+.vds-theme-ops .leaflet-control-attribution a {
+  color: var(--vds-text-secondary) !important;
+}
+
+.vds-theme-ops .vds-select option {
+  background-color: var(--vds-surface);
+  color: var(--vds-text);
+}
+
+.vds-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.vds-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.vds-mobile-sub {
+  font-size: 11px;
+  color: var(--vds-text-secondary);
+  margin-top: 2px;
+}
+
+@media (max-width: 1199px) {
+  .vds-table th,
+  .vds-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vds-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .vds-table th,
+  .vds-table td {
+    padding: 10px 8px !important;
+    font-size: 12px;
+    white-space: normal;
+    word-break: break-word;
+  }
+}
+
+html,
+body {
+  font-family: var(--vds-font);
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--vds-bg);
+  color: var(--vds-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+.vds-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chữ: thứ bậc bằng cỡ chữ và màu, không bằng độ đậm */
+strong,
+b {
+  font-weight: 500;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  color: var(--vds-text);
+}
+
+.vds-mono {
+  font-family: var(--vds-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.vds-text-muted {
+  color: var(--vds-text-muted);
+}
+
+/* Đầu trang dùng chung cho mọi màn */
+.vds-page-head,
+.vds-owner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.vds-page-head > div:first-child,
+.vds-owner-head > div:first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.vds-page-h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--vds-text);
+  margin: 0 0 4px;
+}
+
+.vds-page-sub {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--vds-text-secondary);
+  margin: 0;
+  max-width: 640px;
+}
+
+.vds-section-title {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vds-text);
+  margin: 0;
+}
+
+/*
+ * Dấu ấn riêng của VDS: biển số xe hiển thị như tấm biển số Việt Nam thu nhỏ.
+ * Nền trắng, viền kép mảnh, chữ đơn cách. Dùng ở mọi nơi biển số xuất hiện.
+ */
+.vds-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #14171C;
+  border: 1px solid rgba(20, 23, 28, 0.55);
+  box-shadow: inset 0 0 0 1px #FFFFFF, inset 0 0 0 2px rgba(20, 23, 28, 0.14);
+  font-family: var(--vds-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.vds-plate.is-lg {
+  font-size: 14px;
+  line-height: 22px;
+  padding: 2px 8px;
+}
+
+.vds-theme-ops .vds-plate {
+  background: #1F242D;
+  color: #ECEEF2;
+  border-color: rgba(236, 238, 242, 0.28);
+  box-shadow: inset 0 0 0 1px #1F242D, inset 0 0 0 2px rgba(236, 238, 242, 0.12);
+}
+
+.vds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Bảng dùng chung */
+.vds-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.vds-table th {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vds-text-muted);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--vds-border);
+  background: transparent;
+}
+
+.vds-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vds-border);
+  vertical-align: middle;
+  color: var(--vds-text);
+}
+
+.vds-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vds-table tbody tr {
+  transition: background-color 140ms var(--vds-ease);
+}
+
+.vds-table tbody tr:hover td {
+  background: var(--vds-surface-raised);
+}
+
+.vds-table .text-end,
+.vds-table th.text-end {
+  text-align: right;
+}
+
+.lucide {
+  stroke-width: 1.5px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vds-primary);
+  outline-offset: 2px;
+}
+
+.vds-card {
+  background: var(--vds-surface);
+  border: 1px solid var(--vds-border);
+  border-radius: var(--vds-radius-lg);
+  box-shadow: var(--vds-shadow-sm);
+}
+
+.vds-panel {
+  background: var(--vds-surface);
+  border: 1px solid var(--vds-border);
+  border-radius: var(--vds-radius-xl);
+  box-shadow: var(--vds-shadow-md);
+}
+
+.vds-btn-primary {
+  background-color: var(--vds-primary);
+  color: var(--vds-primary-ink);
+  border: 1px solid transparent;
+  border-radius: var(--vds-radius-md);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 36px;
+  padding: 8px 16px;
+  transition: background-color 180ms var(--vds-ease), transform 140ms var(--vds-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.vds-btn-primary:hover:not(:disabled) {
+  background-color: var(--vds-primary-hover);
+  color: var(--vds-primary-ink);
+}
+
+.vds-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.vds-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vds-btn-secondary {
+  background-color: var(--vds-surface);
+  color: var(--vds-text);
+  border: 1px solid var(--vds-border-strong);
+  border-radius: var(--vds-radius-md);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 36px;
+  padding: 8px 16px;
+  transition: background-color 180ms var(--vds-ease), border-color 180ms var(--vds-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.vds-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vds-surface-raised);
+  color: var(--vds-text);
+}
+
+.vds-btn-danger {
+  background-color: var(--vds-surface);
+  color: var(--vds-danger);
+  border: 1px solid var(--vds-border-strong);
+  border-radius: var(--vds-radius-md);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 36px;
+  padding: 8px 16px;
+  transition: background-color 160ms var(--vds-ease), border-color 160ms var(--vds-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.vds-btn-danger:hover:not(:disabled) {
+  background-color: var(--vds-danger-soft);
+  border-color: var(--vds-danger);
+  color: var(--vds-danger);
+}
+
+.vds-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vds-input,
+.vds-select {
+  background-color: var(--vds-surface);
+  color: var(--vds-text);
+  border: 1px solid var(--vds-border);
+  border-radius: var(--vds-radius-md);
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  transition: border-color 160ms var(--vds-ease), box-shadow 160ms var(--vds-ease);
+}
+
+.vds-input:focus,
+.vds-select:focus {
+  outline: none;
+  border-color: var(--vds-primary);
+  box-shadow: 0 0 0 3px var(--vds-primary-soft);
+}
+
+/* Ô chọn tệp: cùng kiểu nút với hệ thống, không tràn ngang trên màn hẹp */
+.vds-input[type='file'] {
+  padding: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  color: var(--vds-text-secondary);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.vds-input[type='file']::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--vds-border);
+  border-radius: var(--vds-radius-sm, 6px);
+  background: var(--vds-primary-soft);
+  color: var(--vds-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vds-input[type='file']:disabled,
+.vds-input[type='file']:disabled::file-selector-button {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.vds-theme-ops .vds-input,
+.vds-theme-ops .vds-select {
+  background-color: var(--vds-surface-raised);
+  color: var(--vds-text);
+}
+
+.vds-skeleton {
+  background: var(--vds-surface-raised);
+  animation: vds-skeleton-fade 1.2s var(--vds-ease) infinite alternate;
+  border-radius: var(--vds-radius-md);
+}
+
+@keyframes vds-skeleton-fade {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet overrides for VDS custom vehicle markers */
+.vds-leaflet-marker {
+  background: transparent;
+  border: none;
+}
+
+.vds-cluster-marker {
+  background: transparent;
+  border: none;
+}
+
+.vds-cluster-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--vds-primary);
+  color: var(--vds-primary-ink);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vds-station-marker {
+  background: transparent;
+  border: none;
+}

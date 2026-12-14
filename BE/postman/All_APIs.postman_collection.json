@@ -1,0 +1,60 @@
+﻿{
+    "info":  {
+                 "name":  "VDS API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "base_url",
+                         "value":  "http://127.0.0.1:8000/api"
+                     },
+                     {
+                         "key":  "token",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "ÄÄƒng nháº­p",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Accept",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"tai_khoan\":\"admin@vds.vn\",\"mat_khau\":\"password\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  "{{base_url}}/dang-nhap"
+                                 }
+                 },
+                 {
+                     "name":  "Danh sÃ¡ch xe",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{base_url}}/xe"
+                                 }
+                 },
+                 {
+                     "name":  "Giá»¯ chá»—",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Authorization",
+                                                        "value":  "Bearer {{token}}"
+                                                    }
+                                                ],
+                                     "url":  "{{base_url}}/dat-xe"
+                                 }
+                 }
+             ]
+}
